@@ -256,7 +256,7 @@ const P=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=(id,f)=>`img/${id}/${f}.webp`;
 const cover=p=>src(p.id,FILES[p.id][0][0]);
-document.getElementById('list').innerHTML=P.map(p=>`<li><a href="#${p.id}" data-id="${p.id}"><span class="m"><span>${esc(p.y)}</span><span>${esc(p.c)}</span></span><span class="t">${esc(p.t)}</span><span class="r">${esc(p.r)}</span></a></li>`).join('');
+document.getElementById('list').innerHTML=P.map(p=>`<li><a href="#${p.id}" data-id="${p.id}"><span class="m"><span>${esc(p.c)}</span></span><span class="t">${esc(p.t)}</span><span class="r">${esc(p.r)}</span></a></li>`).join('');
 const peek=document.getElementById('peek');
 document.querySelectorAll('.list a').forEach(a=>{
 a.addEventListener('mouseenter',()=>{peek.src=cover(P.find(p=>p.id===a.dataset.id));peek.style.opacity=1});
