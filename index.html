@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinhee Lee portfolio</title>
+<meta name="claude:search" content="A UX designer's portfolio website in a quiet editorial studio style: a full-bleed photo hero with a large serif headline, an about statement, a centered list of project titles, an approach section with glass cards and a dark footer with a huge wordmark. Clicking a project title opens its full presentation slides with project details, like an architecture studio portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet studio portfolio, calm and editorial, modelled on the reference studio site
+   IDEA   a studio website: photo hero, statement, featured work, index of projects, approach, contact
+   PICTURE full-bleed project photography (TIUM crowd, MiMO), the decks themselves inside each project
+   COLOUR white ground, ink #161616, terracotta #b0553a for italic accents and figures, olive #262b20 footer
+   TYPE   Newsreader light for display, Inter for small text and labels
+   LAYOUT 1200px column; full-bleed bands; project page = meta grid, big title, cover, stacked slides */
+:root{color-scheme:light;--bg:#fff;--ink:#161616;--mute:#6d6d6a;--line:#e6e5e1;--acc:#b0553a;--olive:#262b20;--pad:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.01em}
+em{font-style:italic;color:var(--acc)}
+.lab{font-size:11px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:7px;margin:0}
+.lab::before{content:"";width:4px;height:4px;background:currentColor}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;color:#fff;border-bottom:1px solid transparent;transition:transform .35s ease,background-color .25s,color .25s,border-color .25s}
+body.in .nav,.nav.solid{background:#fff;color:var(--ink);border-bottom-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}
+body.in .proj{padding-top:64px}
+html{scroll-padding-top:72px}
+.nav .wrap{display:grid;grid-template-columns:1fr repeat(4,auto) 1fr;align-items:center;gap:clamp(24px,7vw,120px);height:64px}
+.logo{font-size:26px;line-height:1}
+.nav .lk{font-size:13px}
+.nav .lk:hover{opacity:.6}
+.nav .cta{justify-self:end;font-size:13px}
+.burger{display:none;justify-self:end;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.burger i{display:block;height:1px;background:currentColor;margin:5px 10px}
+.menu{display:none}
+@media(max-width:860px){.nav .wrap{grid-template-columns:1fr auto}.nav .lk,.nav .cta{display:none}.burger{display:block}
+.menu.open{display:flex;flex-direction:column;position:fixed;inset:0;background:#fff;color:var(--ink);z-index:40;padding:80px var(--pad);gap:18px}
+.menu a{font:300 40px/1.1 Newsreader,serif}.menu button{position:absolute;top:10px;right:var(--pad);background:none;border:0;font-size:28px;width:44px;height:44px;cursor:pointer}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+<a class="logo serif" href="#top">jinhee</a>
+<a class="lk" href="#work">Projects</a><a class="lk" href="#approach">Approach</a><a class="lk" href="#about">About</a><a class="lk" href="#contact">Contact</a>
+<a class="cta" href="#contact">Get in touch ▸</a>
+<button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+</div></header>
+<nav class="menu" id="menu"><button id="close" aria-label="Close menu">×</button><a href="#work">Projects</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<main id="home">
+<style>
+.hero{position:relative;height:min(62vw,100svh);min-height:520px;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42))}
+.hero h1{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(24px,3.4vw,48px);margin:0;font-size:clamp(40px,6.2vw,92px);line-height:1.02;max-width:11.5em}
+.hero h1 em{color:inherit}
+</style>
+<section class="hero" id="top">
+<img src="img/hero/crowd.webp" alt="A woman stands still among a blurred, moving crowd">
+<h1 class="serif">Design for the moment <em>a person wavers</em></h1>
+</section>
+
+<style>
+.about{padding-top:clamp(28px,3vw,44px);padding-bottom:clamp(64px,8vw,120px)}
+.about .stmt{position:relative;font-size:clamp(26px,3vw,44px);line-height:1.22;margin:0;max-width:24em}
+.about .stmt .lab{position:absolute;top:.7em;left:0;font-family:Inter,sans-serif}
+.about .stmt span.in{display:inline-block;width:25%}
+@media(max-width:760px){.about .stmt span.in{width:30%}}
+</style>
+<section class="about wrap">
+<p class="stmt serif"><span class="lab">About</span><span class="in"></span>I study the moments people can't put into words, make them noticeable through signals on the body or a conversation, and leave <em>the next choice to the person</em> who lives it.</p>
+</section>
+
+<style>
+.feat{position:relative;display:block;height:min(62vw,100svh);min-height:480px;color:#fff;overflow:hidden;background:#121212}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;transition:transform 1.2s}
+.feat:hover img{transform:scale(1.02)}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.5))}
+.feat .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(24px,3vw,44px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.feat h2{font-size:clamp(40px,5vw,76px);line-height:1;margin:0}
+.feat .sub{font-size:12px;margin-top:10px;display:flex;gap:20px}
+.feat p{margin:0;max-width:26em;font-size:12px;line-height:1.5}
+</style>
+<a class="feat" href="#mimo">
+<img src="img/hero/mimo.webp" alt="A woman holding MiMO, a soft cushion-shaped companion robot with four points of light">
+<div class="cap"><div><h2 class="serif">MiMO</h2><div class="sub"><span>LG Electronics</span><span>2026</span></div></div>
+<p>An AI companion robot for the car that talks through touch, gesture, light and sound instead of a screen. 56 in-car behaviors from the literature were mapped to 11 intents and turned into form and motion.</p></div>
+</a>
+
+<style>
+.work{padding-block:clamp(64px,9vw,140px)}
+.work .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(28px,4vw,56px);flex-wrap:wrap}
+.work .top p{margin:0;font-size:12px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);align-items:center;gap:16px;padding:clamp(16px,2vw,26px) 0;border-bottom:1px solid var(--line)}
+.list .t{text-align:center;font:300 clamp(34px,5vw,72px)/1.05 Newsreader,serif;letter-spacing:-.02em;transition:color .3s}
+.list .m{font-size:12px;color:var(--mute);display:flex;gap:18px}
+.list .r{font-size:12px;color:var(--mute);text-align:right}
+.list a:hover .t,.list a:focus-visible .t{color:var(--acc);font-style:italic}
+.peek{position:fixed;left:0;top:0;width:320px;aspect-ratio:16/10;object-fit:cover;object-position:top;pointer-events:none;opacity:0;transition:opacity .2s;z-index:25}
+@media(hover:none),(max-width:860px){.peek{display:none}}
+@media(max-width:600px){.list a{grid-template-columns:1fr 1fr}.list .t{grid-column:1/-1;grid-row:1;text-align:left}}
+</style>
+<section class="work wrap" id="work">
+<div class="top"><p class="lab">Selected projects</p><p>Select a project to open its full presentation</p></div>
+<ul class="list" id="list"></ul>
+</section>
+
+<style>
+.quote{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(56px,7vw,110px)}
+.quote blockquote{margin:0;font:300 clamp(30px,3.4vw,50px)/1.18 Newsreader,serif;letter-spacing:-.01em;max-width:17em}
+.quote cite{display:block;font:12px Inter,sans-serif;margin-top:22px;font-style:normal}
+.quote cite b{font-weight:500}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(72px,10vw,150px);align-items:start}
+.pics{display:flex;gap:10px}
+.pics img{width:clamp(110px,12vw,170px);aspect-ratio:128/152;object-fit:cover;background:#f2f2f0}
+.stx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.stx .lab{align-self:start;margin-top:3px}
+.stx p{margin:0 0 14px;font-size:13px;line-height:1.55;max-width:38em}
+.stx ul{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.stx li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stx li span{color:var(--mute)}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.studio .pics{order:2}.stx{grid-template-columns:1fr}.stx li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="quote wrap" id="about">
+<blockquote>“The moment someone wavers is where design should begin, <em>and the next choice should stay theirs</em>.”<cite><b>— Jinhee Lee,</b> UX Designer</cite></blockquote>
+<div class="studio">
+<div class="pics"><img src="img/hero/me2.webp" alt="Portrait of Jinhee Lee" loading="lazy"></div>
+<div class="stx"><p class="lab">About</p><div>
+<p>I am a UX designer and undergraduate researcher at Handong Global University, trained in both product and visual design, working in Prof. Eunjong Lee's LEDRI lab and preparing for graduate study in HCI.</p>
+<p>I am drawn to the moments people cannot put into words: the mind going blank in a meeting, a silent sigh in the car, a thumb flicking through one more video. I read those moments through literature and data, make them noticeable, and then let people choose what to do next. Then I build the experience myself to see whether it really works.</p>
+<ul>
+<li><b>Moments over problems</b><span>Start from the brief moments where burnout, addiction or lost motivation take hold.</span></li>
+<li><b>Intervene, leave the decision</b><span>Offer a signal and options; the person decides.</span></li>
+<li><b>Signals before words</b><span>Touch, gesture and bodily cues beyond screens and voice.</span></li>
+<li><b>Decide with evidence</b><span>Literature, surveys and usability tests explain every choice.</span></li>
+<li><b>Build to find out</b><span>3D simulators, app prototypes and websites, made by hand.</span></li>
+</ul></div></div>
+</div>
+</section>
+
+<style>
+.appr{position:relative;overflow:hidden;color:#fff;background:#2f3a3a}
+.appr>img{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(38px) saturate(1.1);opacity:.95}
+.appr .in{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);padding-block:clamp(48px,6vw,90px)}
+.loop{position:relative;min-height:420px}
+.loop svg{position:absolute;inset:0;width:100%;height:100%}
+.loop .head{position:relative;max-width:22em;font:300 clamp(24px,2.4vw,34px)/1.2 Newsreader,serif;margin:0}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);padding:18px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1.5}
+.card h3{margin:0;font:500 12px Inter,sans-serif;display:flex;gap:18px}
+.card p{margin:18px 0 0;max-width:30em}
+@media(max-width:860px){.appr .in{grid-template-columns:1fr}.loop{min-height:300px}}
+</style>
+<section class="appr" id="approach">
+<img src="img/hero/crowd.webp" alt="" aria-hidden="true">
+<div class="in wrap">
+<div class="loop"><p class="lab" style="margin-bottom:22px">Approach</p><p class="head">Every project follows the same loop, from noticing a moment to carrying a change forward.</p><svg id="loopsvg" aria-hidden="true"></svg></div>
+<div class="cards">
+<div class="card"><h3><span>[01]</span><span>Notice</span></h3><p>Read the moment through literature, data and the body: sensing a shift, or helping people sense it themselves. TIUM, MiMO, Pauz.</p></div>
+<div class="card"><h3><span>[02]</span><span>Choose</span></h3><p>Offer a gentle signal and a few options instead of deciding for people. Nothing strengthens automatically; it can always stop. LEIA, TIUM.</p></div>
+<div class="card"><h3><span>[03]</span><span>Carry on</span></h3><p>Close the loop with reflection or a small routine so the change lasts beyond the moment, then build it to test whether it works. Living Lab, MiMO.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.ctab{position:relative;height:min(48vw,640px);min-height:440px;color:var(--ink);background:#f1f0ec;display:grid;place-items:center;text-align:center;overflow:hidden}
+.ctab>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.ctab svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.ctab .c{position:relative;z-index:2;padding:0 var(--pad)}
+.ctab h2{font-size:clamp(38px,4.6vw,64px);line-height:1.05;margin:0 0 16px}
+.ctab p{margin:0 auto 22px;max-width:30em;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:10px 16px;font-size:13px;min-height:44px}
+.btn:hover{background:#3a3a38}
+</style>
+<section class="ctab">
+<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(22,22,22,.14)" stroke-width="1"><circle cx="500" cy="300" r="250"/><line x1="0" y1="250" x2="1000" y2="250"/><line x1="500" y1="0" x2="500" y2="600"/></g></svg>
+<div class="c"><h2 class="serif">A conversation for<br>something new</h2><p>Research, a lab, or a project where people's quiet moments matter. Tell me what you have in mind.</p><a class="btn" href="mailto:jinhee321@handong.ac.kr">Start a conversation ▸</a></div>
+</section>
+</main>
+
+<style>
+.proj{display:none}
+body.in .proj{display:block}body.in #home{display:none}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding-top:clamp(40px,5vw,72px)}
+.meta{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;font-size:13px;margin:0}
+.meta dt{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.meta dd{margin:0}
+.ph h1{grid-column:1;font-size:clamp(48px,6vw,96px);line-height:1;margin:clamp(40px,6vw,90px) 0 clamp(14px,2vw,22px);align-self:end}
+.ph .d{grid-column:2;align-self:end;margin:0 0 clamp(14px,2vw,22px);font-size:13px;line-height:1.55;max-width:36em}
+.cover{width:100%;height:auto;margin-top:8px;background:#f3f3f1}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding:clamp(40px,5vw,72px) 0}
+.sec p:last-child{margin:0;font-size:13px;line-height:1.55;max-width:36em}
+.deck{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);padding-bottom:clamp(40px,6vw,90px)}
+.deck img{width:100%;height:auto;background:#f3f3f1}
+.deck.tall{max-width:900px;margin:0 auto}
+.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-bottom:clamp(48px,6vw,90px)}
+.pn a{padding:26px 0;min-height:44px}
+.pn a:last-child{text-align:right}
+.pn small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:6px}
+.pn span{font:300 clamp(28px,3.4vw,48px)/1.05 Newsreader,serif}
+.pn a:hover span{color:var(--acc);font-style:italic}
+@media(max-width:760px){.ph,.sec{grid-template-columns:1fr}.meta,.ph h1,.ph .d{grid-column:1}.ph h1{margin-top:28px}}
+</style>
+<article class="proj" id="proj"></article>
+
+<style>
+.foot{background:var(--olive);color:#ecebe4;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:auto auto auto 1fr;gap:clamp(28px,6vw,96px);padding-top:clamp(28px,3vw,40px);font-size:12px}
+.foot h4{margin:0 0 14px;font:400 10px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a9c8f}
+.foot .cols a,.foot .cols span{display:block;margin-bottom:6px}
+.foot .cols a:hover{opacity:.65}
+.foot .bt{justify-self:end}
+.mark{font:300 clamp(120px,30vw,460px)/.72 Newsreader,serif;letter-spacing:-.04em;margin:clamp(60px,8vw,120px) 0 0;white-space:nowrap;transform:translateY(12%)}
+@media(max-width:700px){.foot .cols{grid-template-columns:1fr 1fr}.foot .bt{justify-self:start}}
+</style>
+<footer class="foot" id="contact"><div class="wrap">
+<div class="cols">
+<div><h4>Explore</h4><a href="#work">Projects</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div><h4>Get in touch</h4><a href="mailto:jinhee321@handong.ac.kr">jinhee321@handong.ac.kr</a><span>Pohang, South Korea</span><span>Handong Global University</span></div>
+<div><h4>Focus</h4><span>Embodied interaction</span><span>Digital wellbeing</span><span>Human–AI interaction</span></div>
+<a class="bt" href="#top" id="totop">Back to top ▴</a>
+</div>
+<div class="mark" aria-hidden="true">jinhee</div>
+</div></footer>
+
+<img class="peek" id="peek" alt="">
+
+<script>
+{
+const FILES={"doi":[["000",1600,900],["001",1600,900],["002",1600,900],["003",1600,900],["004",1600,900],["005",1600,900],["006",1600,900]],"easyticket":[["000",1600,900],["001",1600,1000],["002",1600,1066]],"leia":[["000",1600,900],["001",1600,900],["002",1600,1054],["003",1600,900],["004",1600,1054],["005",1600,900],["006",1600,1054],["007",1600,1054],["008",1600,900],["009",1600,900],["010",1600,900],["011",1600,900],["012",1600,900],["013",1600,900],["014",1600,900],["015",1600,900],["016",1600,900],["017",1600,900],["018",1600,900],["019",1600,900],["020",1600,900],["021",1600,900],["022",1600,900],["023",1600,900],["024",1600,900],["025",1600,900],["026",1600,900],["027",1600,900],["028",1600,900],["029",1600,900],["030",1600,900],["031",1600,900],["032",1600,900],["033",1600,900],["034",1600,900],["035",1600,825],["036",1600,825],["037",1600,825],["038",1600,825],["039",1600,825],["040",1600,900],["041",1600,900],["042",1600,825],["043",1600,1660],["044",1600,825]],"lge":[["000",1600,1130],["001",1600,1130],["002",1600,1130],["003",1600,1130],["004",1600,1130],["005",1600,1130],["006",1600,1130],["007",1600,1130],["008",1600,1130],["009",1600,1130],["010",1600,1130],["011",1600,1130],["012",1600,1130],["013",1600,1130],["014",1600,1130],["015",1600,1130],["016",1600,1130],["017",1600,1130],["018",1600,1130],["019",1600,1130],["020",1600,1130],["021",1600,1130],["022",1600,1130],["023",1600,1130],["024",1600,1130],["025",1600,1130],["026",1600,1130],["027",1600,1130],["028",1600,1130],["029",1600,1130],["030",1600,1130],["031",1600,1130],["032",1600,1130],["033",1600,1130],["034",1600,1130],["035",1600,1130],["036",1600,1130],["037",1600,1130],["038",1600,1130],["039",1600,1130],["040",1600,1130],["041",1600,1130],["042",1600,1130],["043",1600,1130],["044",1600,1130],["045",1600,1130],["046",1600,1130],["047",1600,1130],["048",1600,1130],["049",1600,1130],["050",1600,1130],["051",1600,1130],["052",1600,1130],["053",1600,1130],["054",1600,1130],["055",1600,1130],["056",1600,1130],["057",1600,1130],["058",1600,1130],["059",1600,1130],["060",1600,1130],["061",1600,1130],["062",1600,1130],["063",1600,1130],["064",1600,1130],["065",1600,1130],["066",1600,1130],["067",1600,1130],["068",1600,1130],["069",1600,1130],["070",1600,1130],["071",1600,1130],["072",1600,1130],["073",1600,1130],["074",1600,1130],["075",1600,1130],["076",1600,1130],["077",1600,1130],["078",1600,1130],["079",1600,1130],["080",1600,1130],["081",1600,1130],["082",1600,1130],["083",1600,1130],["084",1600,1130],["085",1600,1130],["086",1600,1130],["087",1600,1130],["088",1600,1130],["089",1600,1130],["090",1600,1130],["091",1600,1130],["092",1600,1130],["093",1600,1130],["094",1600,1130],["095",1600,1130],["096",1600,1130],["097",1600,1130],["098",1600,1130],["099",1600,1130],["100",1600,1130],["101",1600,1130],["102",1600,1130],["103",1600,1130],["104",1600,1130],["105",1600,1130],["106",1600,1130],["107",1600,1130],["108",1600,1130],["109",1600,1130],["110",1600,1130],["111",1600,1130],["112",1600,1130],["113",1600,1130],["114",1600,1130],["115",1600,1130],["116",1600,1130],["117",1600,1130],["118",1600,1130],["119",1600,1130],["120",1600,1130],["121",1600,1130],["122",1600,1130],["123",1600,1130],["124",1600,1130],["125",1600,1130],["126",1600,1130],["127",1600,1130],["128",1600,1130],["129",1600,1130],["130",1600,1130],["131",1600,1130],["132",1600,1130],["133",1600,1130],["134",1600,1130],["135",1600,1130],["136",1600,1130],["137",1600,1130],["138",1600,1130],["139",1600,1130],["140",1600,1130],["141",1600,1130],["142",1600,1130],["143",1600,1130]],"living":[["000",1600,900],["001",1600,900],["002",1600,900],["003",1600,900],["004",1600,900],["005",1600,900],["006",1600,900],["007",1600,900],["008",1600,900],["009",1600,900],["010",1600,900],["011",1600,900],["012",1600,900],["013",1600,900],["014",1600,900],["015",1600,900],["016",1600,900],["017",1600,900],["018",1600,900],["019",1600,900],["020",1600,900],["021",1600,900],["022",1600,900],["023",1600,900],["024",1600,900],["025",1600,900],["026",1600,900],["027",1600,900],["028",1600,900],["029",1600,900],["030",1600,900],["031",1600,900],["032",1600,900],["033",1600,900],["034",1600,900],["035",1600,900],["036",1600,900],["037",1600,900],["038",1600,900],["039",1600,900],["040",1600,900],["041",1600,900],["042",1600,900],["043",1600,900],["044",1600,900],["045",1600,900],["046",1600,900],["047",1600,900],["048",1600,900],["049",1600,900],["050",1600,900],["051",1600,900],["052",1600,900],["053",1600,900],["054",1600,900],["055",1600,900],["056",1600,900],["057",1600,900],["058",1600,900],["059",1600,900],["060",1600,900],["061",1600,900],["062",1600,900],["063",1600,900],["064",1600,900],["065",1600,900]],"mimo":[["000",1600,1131],["001",1600,1131],["002",1600,1131],["003",1600,1131],["004",1600,1131],["005",1600,1131],["006",1600,1131],["007",1600,1131],["008",1600,1131],["009",1600,1131],["010",1600,1131],["011",1600,1131],["012",1600,1131],["013",1600,1131],["014",1600,1131],["015",1600,1131],["016",1600,1131],["017",1600,1131],["018",1600,1131],["019",1600,1131],["020",1600,1131],["021",1600,1131],["022",1600,1131],["023",1600,1131],["024",1600,1131],["025",1600,1131],["026",1600,1131],["027",1600,1131],["028",1600,1131],["029",1600,1131]],"newsplay":[["000",1600,900],["001",1600,900],["002",1600,900],["003",1600,900],["004",1600,900],["005",1600,900]],"pauz":[["000",1600,900],["001",1600,900],["002",1600,900],["003",1600,906],["004",1600,900]],"tium":[["000",1200,1934],["001",1200,2317],["002",1200,2468],["003",1200,2319],["004",1200,2018],["005",1200,951],["006",1200,1839],["007",1200,2529],["008",1200,2319]],"xr":[["000",1600,900],["001",1600,900],["002",1600,900],["003",1600,900],["004",1600,900],["005",1600,900],["006",1600,900],["007",1600,900],["008",1600,900],["009",1600,900],["010",1600,900],["011",1600,900],["012",1600,900],["013",1600,900],["014",1600,900],["015",1600,900],["016",1600,900],["017",1600,900],["018",1600,900],["019",1600,900],["020",1600,900],["021",1600,900],["022",1600,900],["023",1600,900],["024",1600,900],["025",1600,900],["026",1600,900],["027",1600,900],["028",1600,900],["029",1600,900],["030",1600,900],["031",1600,900],["032",1600,900],["033",1600,900],["034",1600,900],["035",1600,900],["036",1600,900],["037",1600,900],["038",1600,900],["039",1600,900]]};
+const P=[
+{id:'mimo',t:'MiMO',c:'LG Electronics',y:'2026',r:'UX Designer',d:'An AI companion robot for the car that talks through touch, gesture, light and sound. 56 in-car nonverbal behaviors from the literature were organized into 11 communication intents, then translated into a 33 cm cushion form and four disc movements, tested in a 3D simulator and shown as an app, website, film and full-scale mock-up.',q:'In-car AI keeps advancing, so why does communication still stop at screens and voice? People share feelings through touch and gesture, too.',m:[['Period','Mar – Nov 2026'],['Partner','LG Electronics Design Management Center'],['Role','UX Designer, team of 2'],['Methods','Behavior analysis, 3D simulator, prototype']]},
+{id:'tium',t:'TIUM',c:'Personal',y:'2026',r:'Solo project',d:'A body-signal device and reflection app for young adults facing burnout. A subtle EMS signal, set by the user, opens a short gap in a stressful moment; afterwards a conversational app helps sort what happened, what it meant and what to keep or let go.',q:'When the mind is shaken there is no room to check how you are. Could a signal on the body, invisible to others, open that brief gap?',m:[['Period','2026'],['Type','Personal project'],['Role','Concept, design, prototyping'],['Outcome','3 device forms, app prototype, 63-second film']],tall:1},
+{id:'xr',t:'AI Glass',c:'National R&D',y:'2026',r:'Researcher',d:'Use scenarios for AI glasses in tourism, education and health, broken into step-by-step action sequences, filmed as ten scenario videos and evaluated with 44 participants using NPS, CSAT and CES. The survey design was validated by UXPA Korea.',q:'In tourism, education and health, in which situations and for whom do AI glasses create real value?',m:[['Period','2026, Year 1'],['Project','National XR device R&D'],['Role','Team member'],['Methods','Scenario design, survey (n=44)']]},
+{id:'pauz',t:'Pauz',c:'UX course',y:'2025',r:'Research · UX proposal',d:'A service that helps people notice mindless short-form viewing and regulate it on their own terms: awareness cues while watching, self-set sessions with positive feedback, and cool-down cards with recovery routines.',q:'Without forced blocking, can people notice their scrolling and take back control themselves?',m:[['Period','Sep – Oct 2025'],['Course','Digital Wellbeing (UXD_02)'],['Role','Research team of 4, solo proposal'],['Methods','Survey, interviews, contextual inquiry']]},
+{id:'leia',t:'LEIA',c:'Industry PBL',y:'2025',r:'Team member',d:'An AI chatbot that helps teenagers who have fallen behind start studying again. Motivation theory, four personas, AI virtual interviews and benchmarking produced 114 opportunities, turned into prompt rules: one line of empathy, two choices, one tiny next step.',q:'Can AI help a discouraged student start again by supporting motivation instead of doing the work for them?',m:[['Period','Sep – Dec 2025'],['Project','CREDO industry-academic PBL'],['Role','Team member, team of 8'],['Methods','Personas, AI interviews, prompt design']]},
+{id:'living',t:'Living Lab',c:'Pohang City',y:'2025–26',r:'Team member',d:'An AI English speaking trainer for local academies, built with teachers and the city. Native audio, repeat-after-me practice and real-time feedback on pronunciation, intonation and pace, with results exported for teachers. Prototyped with an AI coding tool.',q:'Where speaking practice is scarce, can AI act like a trainer for repeated speaking drills?',m:[['Period','Late 2025 – Jan 2026'],['Partners','LEDRI, Pohang City'],['Role','Team member'],['Methods','Benchmarking, web prototype']]},
+{id:'lge',t:'LGE.com',c:'LG Electronics',y:'2025',r:'Team member',d:'A CX strategy to turn an appliance store into a Life Hub people return to after purchase, based on benchmarking, expert interviews and think-aloud usability tests with 10 participants, ending in IA and UI proposals.',q:'How can a store people visit only to buy become a place they come back to?',m:[['Period','Fall 2025'],['Partner','LEDRI, LG Electronics'],['Role','Team member'],['Methods','Usability tests (n=10), CREATE model']]},
+{id:'easyticket',t:'EasyTicket',c:'Campus',y:'2025',r:'Design lead',d:'A ticketing app for university performances that gathers scattered show information and replaces manual seat management with one flow for audiences and organizers.',q:'How can students find shows easily and organizers stop managing seats by hand?',m:[['Period','Spring 2025'],['Team','2 designers, 2 developers'],['Role','Design lead'],['Outcome','Two-sided ticketing app']]},
+{id:'newsplay',t:'NewsPlay',c:'Concept',y:'2025',r:'UX · UI',d:'A chat-based news service where reading the news feels like a conversation with AI, designed from market analysis to scenario and screens.',q:'Can a conversation make news feel less like reading and more like taking part?',m:[['Methods','Market analysis, scenario design'],['Outcome','Chat-based news app']]},
+{id:'doi',t:'Day of Invasion',c:'AI-Native course',y:'2026',r:'Designer',d:'An idle clicker game whose characters, story and motion were made through a generative AI pipeline, from game UI to branding and merchandise.',q:'How far can a generative AI pipeline carry a game from characters to brand?',m:[['Period','2026'],['Course','AI-Native'],['Outcome','Game UI, branding, merchandise']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=(id,f)=>`img/${id}/${f}.webp`;
+const cover=p=>src(p.id,FILES[p.id][0][0]);
+document.getElementById('list').innerHTML=P.map(p=>`<li><a href="#${p.id}" data-id="${p.id}"><span class="m"><span>${esc(p.y)}</span><span>${esc(p.c)}</span></span><span class="t">${esc(p.t)}</span><span class="r">${esc(p.r)}</span></a></li>`).join('');
+const peek=document.getElementById('peek');
+document.querySelectorAll('.list a').forEach(a=>{
+a.addEventListener('mouseenter',()=>{peek.src=cover(P.find(p=>p.id===a.dataset.id));peek.style.opacity=1});
+a.addEventListener('mouseleave',()=>{peek.style.opacity=0});
+a.addEventListener('mousemove',e=>{const x=Math.min(e.clientX+28,innerWidth-340);peek.style.transform=`translate(${x}px,${e.clientY-100}px)`});
+});
+const menu=document.getElementById('menu');
+document.getElementById('burger').addEventListener('click',()=>menu.classList.add('open'));
+document.getElementById('close').addEventListener('click',()=>menu.classList.remove('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const navEl=document.getElementById('nav');let lastY=scrollY;
+const onScroll=()=>{const y=scrollY,hero=document.getElementById('top');navEl.classList.toggle('solid',document.body.classList.contains('in')||y>(hero?hero.offsetHeight-64:0));if(y<=64||y<lastY-4)navEl.classList.remove('hide');else if(y>lastY+4)navEl.classList.add('hide');lastY=y};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('hashchange',()=>setTimeout(()=>{navEl.classList.remove('hide');onScroll()},60));
+const svg=document.getElementById('loopsvg');
+const drawLoop=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const cy=H*0.62,r=Math.min(W/7.5,H/4.2),xs=[W*0.2,W*0.5,W*0.8];const names=['Notice','Choose','Carry on'];
+svg.innerHTML=`<g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"><line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="rgba(255,255,255,.25)"/>${xs.map(x=>`<circle cx="${x}" cy="${cy}" r="${r}"/><line x1="${x}" y1="${cy-r-26}" x2="${x}" y2="${cy-r-6}"/>`).join('')}</g>${xs.map((x,i)=>`<text x="${x}" y="${cy+6}" text-anchor="middle" fill="#fff" font-family="Newsreader,serif" font-size="${Math.max(16,r/3.4)}">${names[i]}</text><text x="${x}" y="${cy-r-34}" text-anchor="middle" fill="rgba(255,255,255,.8)" font-family="Inter,sans-serif" font-size="11">[0${i+1}]</text>`).join('')}`};
+const ro=new ResizeObserver(drawLoop);ro.observe(svg);
+const nav=document.getElementById('nav'),proj=document.getElementById('proj');
+function show(){
+const id=location.hash.slice(1);const i=P.findIndex(p=>p.id===id);
+if(i<0){const was=document.body.classList.contains('in');document.body.classList.remove('in');proj.innerHTML='';document.title='Jinhee Lee portfolio';
+if(was||id){requestAnimationFrame(()=>{const el=document.getElementById(id||'top');el&&el.scrollIntoView({behavior:was?'instant':'smooth'})})}return}
+const p=P[i],prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length],fs=FILES[p.id];
+const [f0,w0,h0]=fs[0];
+proj.innerHTML=`<div class="wrap"><div class="ph"><dl class="meta">${p.m.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<h1 class="serif">${esc(p.t)}</h1><p class="d">${esc(p.d)}</p></div></div>
+<div class="wrap"><img class="cover" src="${src(p.id,f0)}" width="${w0}" height="${h0}" alt="${esc(p.t)} cover slide"></div>
+<div class="wrap"><div class="sec"><p class="lab">The question</p><p>${esc(p.q)}</p></div>
+<div class="deck${p.tall?' tall':''}">${fs.slice(1).map(([f,w,h],n)=>`<img src="${src(p.id,f)}" width="${w}" height="${h}" alt="${esc(p.t)} slide ${n+2}" ${n>0?'loading="lazy"':''} decoding="async">`).join('')}</div>
+<nav class="pn"><a href="#${prev.id}"><small>Previous project</small><span>${esc(prev.t)}</span></a><a href="#${next.id}"><small>Next project</small><span>${esc(next.t)}</span></a></nav></div>`;
+document.body.classList.add('in');document.title=p.t+' · Jinhee Lee';window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
