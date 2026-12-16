@@ -57,28 +57,29 @@ em{font-style:italic;color:var(--acc)}
 <nav class="menu" id="menu"><button id="close" aria-label="Close menu">×</button><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#awards">Awards</a><a href="#contact">Contact</a></nav>
 
 <style>
-.hero{position:relative;height:min(62vw,100svh);min-height:540px;color:#fff;overflow:hidden;background:#111}
-.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.hero .sl.on{opacity:1}
-.hero .sl img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 50%,rgba(0,0,0,.5));pointer-events:none}
-.hero h1{position:absolute;z-index:2;left:var(--pad);bottom:clamp(24px,3.4vw,48px);margin:0;font-size:clamp(40px,6.2vw,92px);line-height:1.02;max-width:11.5em;padding-right:var(--pad)}
+.hero{position:relative;height:min(62vw,100svh);min-height:560px;color:#fff;overflow:hidden;background:#121212}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;cursor:pointer;display:block}
+.hero .sl.on{opacity:1;z-index:1}
+.hero .sl.cv img{width:100%;height:100%;object-fit:cover}
+.hero .sl.ct img{position:absolute;right:var(--pad);top:96px;width:min(52%,820px);max-height:calc(66% - 96px);object-fit:contain;object-position:right top}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 50%,rgba(0,0,0,.5));pointer-events:none}
+.hero h1{position:absolute;z-index:3;left:var(--pad);bottom:clamp(64px,6vw,96px);margin:0;font-size:clamp(40px,6.2vw,92px);line-height:1.02;max-width:11.5em;padding-right:var(--pad);pointer-events:none}
 .hero h1 em{color:inherit}
-.hcap{position:absolute;z-index:2;right:var(--pad);top:96px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:12px}
-.hcap a{display:flex;gap:10px;align-items:baseline}
-.hcap b{font:400 20px Newsreader,serif}
-.dots{display:flex;gap:6px}
-.dots button{width:28px;height:20px;border:0;background:none;padding:0;cursor:pointer;position:relative}
-.dots button::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.35)}
+.hbar{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:clamp(18px,2vw,28px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px}
+.hbar a{display:flex;gap:12px;align-items:baseline;min-height:32px}
+.hbar b{font:400 20px Newsreader,serif}
+.hbar a:hover b{font-style:italic}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.dots button::before{content:"";position:absolute;left:2px;right:2px;top:11px;height:2px;background:rgba(255,255,255,.35)}
 .dots button.on::before{background:#fff}
-@media(max-width:600px){.hcap{top:auto;bottom:auto;top:84px;right:var(--pad)}}
+.hbar a{white-space:nowrap}
+@media(max-width:600px){.hero .sl.ct img{left:var(--pad);width:auto;max-height:calc(58% - 80px);top:80px;object-position:center top}.hbar span.k{display:none}.hero h1{bottom:72px}.dots{gap:0;flex-wrap:nowrap}.dots button{width:18px}}
 </style>
 <section class="hero" id="top" aria-label="Featured work">
-<div class="sl on" data-p="tium"><img src="img/hero/crowd.webp" alt="A woman stands still among a blurred, moving crowd, from TIUM"></div>
-<div class="sl" data-p="mimo"><img src="img/hero/mimo.webp" alt="A woman holding MiMO, a soft cushion-shaped companion robot" style="object-position:60% 30%"></div>
-<div class="sl" data-p="xr"><img src="img/xr/021.webp" alt="A scenario view through AI glasses" loading="lazy"></div>
-<div class="hcap"><a id="hlink" href="#tium"><span id="hcat">Embodied interaction</span><b id="hname">TIUM</b></a><div class="dots" id="dots"></div></div>
+<div id="slides"></div>
 <h1 class="serif">Design for the moment <em>a person wavers</em></h1>
+<div class="hbar"><a id="hlink" href="#mimo"><span class="k" id="hcat">Embodied interaction</span><b id="hname">MiMO</b><span>View project ▸</span></a><div class="dots" id="dots"></div></div>
 </section>
 
 <main>
@@ -157,6 +158,9 @@ em{font-style:italic;color:var(--acc)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,64px);padding-block:clamp(64px,9vw,130px) clamp(40px,5vw,72px)}
 .about img{width:clamp(130px,14vw,200px);aspect-ratio:128/152;object-fit:cover;background:#f2f2f0;margin-top:18px}
 .about .tx p{margin:0 0 14px;font-size:15px;max-width:40em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0 0}
+.facts dt{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.facts dd{margin:0;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px}
 .pr{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
@@ -170,7 +174,7 @@ em{font-style:italic;color:var(--acc)}
 <div class="tx">
 <p>I am a UX designer and undergraduate researcher at Handong Global University, trained in both product and visual design, working in Prof. Eunjong Lee's LEDRI lab and preparing for graduate study in HCI.</p>
 <p>I read quiet moments through literature and data, make them noticeable, let people choose what comes next, and build the experience myself to see whether it works.</p>
-<ul class="chips" aria-label="Capabilities"><li>UX research</li><li>Usability testing</li><li>Survey &amp; interview</li><li>Interaction design</li><li>Physical prototyping</li><li>3D simulation</li><li>AI prototyping</li><li>Visual design</li></ul>
+<dl class="facts"><div><dt>Education</dt><dd>Handong Global University<br>Content Convergence Design</dd></div><div><dt>Tools</dt><dd>Figma, Illustrator, Photoshop<br>Generative AI tools</dd></div></dl>
 <ul class="pr">
 <li><b>Moments over problems</b><span>Start from the brief moments where burnout, addiction or lost motivation take hold.</span></li>
 <li><b>Intervene, leave the decision</b><span>Offer a signal and options; the person decides.</span></li>
@@ -270,7 +274,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const src=(id,f)=>`img/${id}/${f}.webp`;
 const cover=p=>src(p.id,FILES[p.id][0][0]);
 const work=document.getElementById('work');
-work.innerHTML=G.map(([g,name,desc])=>{const ps=P.filter(p=>p.g===g);if(!ps.length)return'';return `<div class="cap"><div><p class="lab">${ps.length} ${ps.length>1?'projects':'project'}</p><h2>${esc(name)}</h2><p class="cd">${esc(desc)}</p></div><ul class="rows">${ps.map(p=>`<li class="row" id="${p.id}"><button class="hd" aria-expanded="false" data-id="${p.id}"><span class="t">${esc(p.t)}</span><span class="m"><span class="r">${esc(p.c)} · ${esc(p.y)}</span><span class="pl" aria-hidden="true">+</span></span></button><div class="body"></div></li>`).join('')}</ul></div>`}).join('');
+work.innerHTML=G.map(([g,name,desc])=>{const ps=P.filter(p=>p.g===g);if(!ps.length)return'';return `<div class="cap"><div><h2 style="margin-top:0">${esc(name)}</h2><p class="cd">${esc(desc)}</p></div><ul class="rows">${ps.map(p=>`<li class="row" id="${p.id}"><button class="hd" aria-expanded="false" data-id="${p.id}"><span class="t">${esc(p.t)}</span><span class="m"><span class="r">${esc(p.c)} · ${esc(p.y)}</span></span></button><div class="body"></div></li>`).join('')}</ul></div>`}).join('');
 function fill(row,p){const b=row.querySelector('.body');if(b.dataset.done)return;const fs=FILES[p.id];
 b.innerHTML=`<div class="bt"><div><p class="d">${esc(p.d)}</p><p class="q">${esc(p.q)}</p></div><dl class="meta">${p.m.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div><div class="deck${p.tall?' tall':''}">${fs.map(([f,w,h],n)=>`<img src="${src(p.id,f)}" width="${w}" height="${h}" alt="${esc(p.t)} slide ${n+1}" ${n>1?'loading="lazy"':''} decoding="async">`).join('')}</div><button class="cls" data-id="${p.id}">Close ${esc(p.t)} ×</button>`;b.dataset.done=1}
 function setOpen(id,open,scroll){document.querySelectorAll('.row.open').forEach(r=>{if(r.id!==id){r.classList.remove('open');r.querySelector('.hd').setAttribute('aria-expanded','false')}});const row=document.getElementById(id);if(!row)return;const p=P.find(x=>x.id===id);if(open)fill(row,p);row.classList.toggle('open',open);row.querySelector('.hd').setAttribute('aria-expanded',String(open));if(scroll)requestAnimationFrame(()=>row.scrollIntoView({behavior:'smooth',block:'start'}))}
@@ -278,19 +282,22 @@ work.addEventListener('click',e=>{const h=e.target.closest('.hd');if(h){const id
 const c=e.target.closest('.cls');if(c){setOpen(c.dataset.id,false,true);try{history.replaceState(null,'','#work')}catch(_){}}});
 const fromHash=()=>{const id=location.hash.slice(1);if(P.some(p=>p.id===id))setOpen(id,true,true)};
 addEventListener('hashchange',fromHash);fromHash();
+document.getElementById('top').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(P.some(p=>p.id===id)){e.preventDefault();setOpen(id,true,true);try{history.replaceState(null,'','#'+id)}catch(_){}}});
 const peek=document.getElementById('peek');
 work.querySelectorAll('.hd').forEach(a=>{
 a.addEventListener('mouseenter',()=>{if(a.parentElement.classList.contains('open'))return;peek.src=cover(P.find(p=>p.id===a.dataset.id));peek.style.opacity=1});
 a.addEventListener('mouseleave',()=>{peek.style.opacity=0});
 a.addEventListener('mousemove',e=>{const x=Math.min(e.clientX+28,innerWidth-320);peek.style.transform=`translate(${x}px,${e.clientY-100}px)`});
 });
-const SL=[['tium','Embodied interaction','TIUM'],['mimo','Embodied interaction','MiMO'],['xr','UX research','AI Glass']];
-const slides=[...document.querySelectorAll('.hero .sl')],dots=document.getElementById('dots');
-dots.innerHTML=SL.map((s,i)=>`<button aria-label="Show ${s[2]}" class="${i?'':'on'}"></button>`).join('');
-let cur=0,timer;
-const go=i=>{cur=(i+SL.length)%SL.length;slides.forEach((s,k)=>s.classList.toggle('on',k===cur));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));const [id,cat,name]=SL[cur];document.getElementById('hlink').href='#'+id;document.getElementById('hcat').textContent=cat;document.getElementById('hname').textContent=name};
+const SL=[['mimo','cv','img/hero/mimo.webp','60% 30%'],['tium','cv','img/hero/crowd.webp','50% 50%'],['xr','cv','img/xr/021.webp','50% 50%'],['pauz','ct','img/pauz/004.webp'],['lge','ct','img/lge/020.webp'],['leia','ct','img/leia/000.webp'],['living','ct','img/living/000.webp'],['easyticket','ct','img/easyticket/000.webp']];
+const GN=Object.fromEntries(G.map(g=>[g[0],g[1]]));
+const hs=document.getElementById('slides'),dots=document.getElementById('dots');
+hs.innerHTML=SL.map(([id,m,img,pos],i)=>{const p=P.find(x=>x.id===id);return `<a class="sl ${m}${i?'':' on'}" href="#${id}" aria-label="Open ${esc(p.t)}" tabindex="${i?-1:0}"><img src="${img}" alt="${esc(p.t)}" ${pos?`style="object-position:${pos}"`:''} ${i>1?'loading="lazy"':''}></a>`}).join('');
+dots.innerHTML=SL.map(([id],i)=>`<button aria-label="Show ${esc(P.find(x=>x.id===id).t)}" class="${i?'':'on'}"></button>`).join('');
+const slides=[...hs.children];let cur=0,timer;
+const go=i=>{cur=(i+SL.length)%SL.length;slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.tabIndex=k===cur?0:-1});[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));const p=P.find(x=>x.id===SL[cur][0]);document.getElementById('hlink').href='#'+p.id;document.getElementById('hcat').textContent=GN[p.g];document.getElementById('hname').textContent=p.t};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const start=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),5000)};
+const start=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),4500)};
 [...dots.children].forEach((d,i)=>d.addEventListener('click',()=>{go(i);start()}));start();
 const menu=document.getElementById('menu');
 document.getElementById('burger').addEventListener('click',()=>menu.classList.add('open'));
